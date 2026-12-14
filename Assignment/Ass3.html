@@ -4,75 +4,106 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chess Board</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <style>
-        h2{
+        h2 {
             text-align: center;
         }
 
-        #board{
+        #board {
             width: 480px;
             border: 3px solid black;
             margin: 30px auto;
+            display: grid;
+            grid-template-columns: repeat(8, 60px);
         }
 
-        .cell{
+        .cell {
             height: 60px;
             width: 60px;
-            display: inline-block;
             font-size: 30px;
             text-align: center;
             line-height: 60px;
         }
 
-        .white{
+        .white {
             background-color: #fff;
         }
 
-        .black{
+        .black {
             background-color: #333;
         }
 
-        .p-black{
+        .p-black {
             color: firebrick;
         }
 
-        .p-white{
+        .p-white {
             color: goldenrod;
         }
     </style>
 </head>
+
 <body>
+
     <h2>Chess Board Layout</h2>
+
     <div id="board"></div>
 
     <script>
+
         let pieces = [
-            "fa-chess-rook","fa-chess-knight","fa-chess-bishop","fa-chess-queen","fa-chess-king",
-            "fa-chess-bishop","fa-chess-knight","fa-chess-rook"
+            "fa-chess-rook",
+            "fa-chess-knight",
+            "fa-chess-bishop",
+            "fa-chess-queen",
+            "fa-chess-king",
+            "fa-chess-bishop",
+            "fa-chess-knight",
+            "fa-chess-rook"
         ];
+
         let board = document.getElementById("board");
         let cell = "";
 
-        for(let i = 0; i < 8; i++){
-            for(let j = 0; j < 8; j++){
+        for(let i = 0; i < 8; i++) {
+
+            for(let j = 0; j < 8; j++) {
+
                 let color = (i + j) % 2 == 0 ? "white" : "black";
+
                 let pie = "";
-                if(i == 0 || i == 7){
+
+                if(i == 0 || i == 7) {
+
                     let cellColor = i == 0 ? "p-black" : "p-white";
-                    pie = `<i class = "fa-solid ${cellColor} ${pieces[j]}"></i>`;
+
+                    pie = `<i class="fa-solid ${pieces[j]} ${cellColor}"></i>`;
+
                 }
-                else if(i == 1){
-                    pie = `<i class = "fa-solid p-black fa-chess-pawn"></i>`;
+
+                else if(i == 1) {
+
+                    pie = `<i class="fa-solid fa-chess-pawn p-black"></i>`;
+
                 }
-                 else if(i == 6){
-                    pie = `<i class = "fa-solid p-white fa-chess-pawn"></i>`;
+
+                else if(i == 6) {
+
+                    pie = `<i class="fa-solid fa-chess-pawn p-white"></i>`;
+
+                }
+
+                cell += `<div class="cell ${color}">${pie}</div>`;
+
             }
-            cell += `<div class="cell ${color}">${pie}</div>`
         }
-    }
-    board.innerHTML = cell;
+
+        board.innerHTML = cell;
 
     </script>
+
 </body>
 </html>

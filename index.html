@@ -1,0 +1,462 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Assignments — Sakshi Kotwani</title>
+
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --sidebar-bg: #1e293b;
+            --card-bg: #334155;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header */
+        header {
+            min-height: 64px;
+            background: var(--sidebar-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge {
+            background: var(--gradient);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand h1 {
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .meta-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .author strong {
+            color: var(--text-main);
+        }
+
+        .open-tab-btn {
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .open-tab-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Workspace */
+        .workspace {
+            height: calc(100vh - 64px);
+            display: flex;
+        }
+
+        /* Sidebar */
+        .side-bar {
+            width: 290px;
+            min-width: 290px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+        }
+
+        .side-bar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .side-bar::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 10px;
+        }
+
+        .sidebar-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            padding: 4px 10px 8px;
+            font-weight: 700;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            transform: translateX(4px);
+        }
+
+        .nav-link.active {
+            background: var(--gradient);
+            color: #ffffff;
+            font-weight: 600;
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.35);
+        }
+
+        .num {
+            min-width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .nav-link.active .num {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Preview */
+        .main-frame {
+            flex: 1;
+            min-width: 0;
+            padding: 18px;
+            background: #0b1120;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .browser-window {
+            flex: 1;
+            min-height: 0;
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--border);
+        }
+
+        .browser-bar {
+            min-height: 38px;
+            background: #1e293b;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .dot.red {
+            background: #ef4444;
+        }
+
+        .dot.yellow {
+            background: #f59e0b;
+        }
+
+        .dot.green {
+            background: #22c55e;
+        }
+
+        .current-title {
+            font-size: 12.5px;
+            color: #cbd5e1;
+            font-family: monospace;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        iframe {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 820px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow: auto;
+            }
+
+            header {
+                padding: 12px 16px;
+                flex-wrap: wrap;
+            }
+
+            .workspace {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .side-bar {
+                width: 100%;
+                min-width: 0;
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 12px;
+            }
+
+            .sidebar-label,
+            .author {
+                display: none;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+            }
+
+            .main-frame {
+                height: 75vh;
+                min-height: 450px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .brand h1 {
+                font-size: 15px;
+            }
+
+            .meta-info {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .main-frame {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <span class="badge">JS LAB</span>
+            <h1>Web Development Assignments</h1>
+        </div>
+
+        <div class="meta-info">
+            <span class="author">
+                By <strong>Sakshi Kotwani</strong> • BCA 3rd Sem
+            </span>
+
+            <a id="newTabLink"
+               class="open-tab-btn"
+               href="Assignment/Ass1.html"
+               target="_blank">
+                Open Fullscreen ↗
+            </a>
+        </div>
+    </header>
+
+    <div class="workspace">
+
+        <nav class="side-bar" id="sidebar">
+
+            <div class="sidebar-label">13 Lab Programs</div>
+
+            <a class="nav-link active" href="Assignment/Ass1.html" target="MAP">
+                <span class="num">01</span> Leap Year Checker
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass2.html" target="MAP">
+                <span class="num">02</span> Armstrong Number Finder
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass3.html" target="MAP">
+                <span class="num">03</span> Chess Board Layout
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass4.html" target="MAP">
+                <span class="num">04</span> Student Details Table
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass5.html" target="MAP">
+                <span class="num">05</span> Array Min & Max Finder
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass6.html" target="MAP">
+                <span class="num">06</span> Alphabetical String Sort
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass7.html" target="MAP">
+                <span class="num">07</span> Password Strength Checker
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass8.html" target="MAP">
+                <span class="num">08</span> Dynamic Style Customizer
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass9.html" target="MAP">
+                <span class="num">09</span> Student Form Popup
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass10.html" target="MAP">
+                <span class="num">10</span> String Combinations
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass11.html" target="MAP">
+                <span class="num">11</span> Horizontal Menu Bar
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass12.html" target="MAP">
+                <span class="num">12</span> Image Mouse Events
+            </a>
+
+            <a class="nav-link" href="Assignment/Ass13.html" target="MAP">
+                <span class="num">13</span> Hover Number Patterns
+            </a>
+
+        </nav>
+
+        <main class="main-frame">
+
+            <div class="browser-window">
+
+                <div class="browser-bar">
+
+                    <div class="dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+
+                    <div class="current-title" id="fileLabel">
+                        Assignment/Ass1.html
+                    </div>
+
+                    <div style="width: 45px;"></div>
+
+                </div>
+
+                <iframe
+                    src="Assignment/Ass1.html"
+                    name="MAP"
+                    id="previewFrame"
+                    title="Assignment Preview">
+                </iframe>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        const links = document.querySelectorAll('.nav-link');
+
+        const fileLabel = document.getElementById('fileLabel');
+
+        const newTabLink = document.getElementById('newTabLink');
+
+        links.forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                links.forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                link.classList.add('active');
+
+                const path = link.getAttribute('href');
+
+                fileLabel.textContent = path;
+
+                newTabLink.setAttribute('href', path);
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+```
